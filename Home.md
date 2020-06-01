@@ -2,50 +2,49 @@
 PgTool is management tools for PostgreSQL on Windows, requires .NET Framework 4.6.1 or later.<br>
 Commandline arguments are similar to psql / pg_dump.<br>
 
-PgToolsはWindows上でPostgreSQLデータベースを管理するためのツール類です。.NET Framework 4.6.1以降が必要です。<br>
-コマンドライン引数は psql / pg_dump に準じています。
+# DB2Src.NET
 
-## DB2Src.NET
-
-**DB2Src.NET** は PostgreSQL用のデータベースブラウザです。
+**DB2Src.NET** is database browser for PostgreSQL.
 
 ## ExpSch / ExpTbl
-ExpSch および ExpTbl はデータベースの構成をテキストファイル化して git / subversion 等のバージョン管理システムで管理することを目的としたコマンドラインユーティリティです。pgpass.conf にパスワードが登録されている場合、パスワードの入力を省略できます。
+ExpSch and ExpTbl exports database as text files for managing with version control system. (ex: git, subversion)<br>
+You can omit password by using "pgpass.conf".
 
 ### ExpSch
-**ExpSch** はオブジェクトの定義SQLをオブジェクト毎にファイルに出力します。
+**ExpSch** exports schema definition files per object.
 
 <pre>
-使用方法:
+Usage:
 ExpSch [OPTIONS]... [Directory]
 
-一般的なオプション:
-  -?, --help                このヘルプを表示し、終了します
+General options:
+  -?, --help                   show this help, then exit
 
-出力内容を制御するためのオプション:
-  -E, --encoding=ENCODING  ENCODING符号化方式でデータをダンプ(規定値:UTF-8)
-  -n, --schema=SCHEMA      指名したスキーマのみをダンプ
-  -N, --exclude-schema=SCHEMA 指名されたスキーマをダンプしません
-  --no-tablespaces         テーブルスペースの割り当てを出力しません
-接続オプション
-  -d, --dbname=データベース名  ダンプするデータベース
-  -h, --host=HOSTNAME      データベースサーバのホストまたはソケットディレクトリです
-  -p, --port=PORT          データベースサーバのポート番号です
-  -U, --username=NAME      指定したデータベースユーザで接続します
-  </pre>
+Options controlling the output content:
+  -E, --encoding=ENCODING      dump the data in encoding ENCODING
+  -n, --schema=SCHEMA          dump the named schema(s) only
+  -N, --exclude-schema=SCHEMA  do NOT dump the named schema(s)
+  --no-tablespaces             do not dump tablespace assignments
+
+Connection options:
+  -d, --dbname=DBNAME      database to dump
+  -h, --host=HOSTNAME      database server host or socket directory
+  -p, --port=PORT          database server port number
+  -U, --username=NAME      connect as specified database user
+</pre>
 
 ### ExpTbl
-**ExpTbl** はテーブルのデータをテーブル毎にファイルに出力します。
-データはCOPY文形式で出力します。
+**ExpTbl** exports tables data to files per table.
+Files are exported as COPY.
 
-本番系とテスト系等複数のデータベース間でマスタ構成の差異を把握することを目的に作られているため、
-pg_dumpにはない以下の機能があります。
+This tool is mainly designed for comparing two databases (like "Production system" and "Test system"),
+so has following functions not included in pg_dump.
 
-* 特定項目の除外<br>タイムスタンプ用項目など比較したくない項目を出力に含めないようにすることができます。
-* 特定項目の値を偽装<br>初期値がないため除外できないが差分比較したくない項目を固定値にできます。
+* Excludes specified columns (ex: timestamp columns).
+* Set dummy value to specified columns.
 
 <pre>
-使用方法:
+Usage:
 ExpTbl exp [OPTIONS]... [Directory]
 ExpTbl genconf [OPTIONS]... [CONFIGFILE]
 ExpTbl genrule [OPTIONS]... [RULEFILE]
