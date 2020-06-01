@@ -1,4 +1,4 @@
-[日本語](PgToolsについて)
+[[日本語](PgToolsについて)]
 
 # PgTools
 PgTool is management tools for PostgreSQL on Windows, requires .NET Framework 4.6.1 or later.<br>
