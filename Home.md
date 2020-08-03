@@ -4,6 +4,8 @@
 PgTool is management tools for PostgreSQL on Windows, requires .NET Framework 4.6.1 or later.<br>
 Commandline arguments are similar to psql / pg_dump.<br>
 
+[[Download PgTools](Download)]
+
 # DB2Src.NET
 
 **DB2Src.NET** is database browser for PostgreSQL.
