@@ -76,9 +76,9 @@ ExpTbl genrule [OPTIONS]... [RULEFILE]
 使用手順
 <pre style="background-color:black; color: whitesmoke;">
 cd &lt;作業フォルダ&gt;
-ExpTbl genrule
-ExpTbl genconf
-ExpTbl exp
+ExpTbl genrule -h localhost -p 5432 -d postgres -U postgres
+ExpTbl genconf -h localhost -p 5432 -d postgres -U postgres
+ExpTbl exp -h localhost -p 5432 -d postgres -U postgres
 </pre>
 
 1. **ExpTbl genrule** で ExpTblRule.cfg を作成<br>ExpTblRule.cfgのテンプレートを作成します。作成後、用途に合わせて内容を修正してください。
