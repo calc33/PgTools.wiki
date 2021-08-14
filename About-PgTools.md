@@ -8,7 +8,9 @@ Commandline arguments are similar to psql / pg_dump.<br>
 
 # DB2Src.NET
 
-**DB2Src.NET** is database browser for PostgreSQL.
+**DB2Src.NET** is database browser for PostgreSQL. English version is not ready. (I want someone to help me with the translation.)
+
+![Application Image](https://github.com/calc33/PgTools/blob/master/DB2Src.NET/doc/image/appmain01.png)
 
 ## ExpSch / ExpTbl
 ExpSch and ExpTbl exports database as text files for managing with version control system. (ex: git, subversion)<br>
